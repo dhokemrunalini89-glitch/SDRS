@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ResQnet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 🔴 FRONT PAGE -->
+  <section id="landingPage" class="landing">
+    <h1>🚨 ResQnet</h1>
+    <p>Connecting victims, volunteers, and authorities in times of crisis.</p>
+    <button id="startAppBtn" class="btn big-alert">🚨 Report Disaster</button>
+  </section>
+
+  <!-- 🚨 MAIN APP -->
+  <div id="mainApp" style="display:none;">
+    <header class="site-header">
+      <div class="header-inner">
+        <h1>🌍 ResQnet</h1>
+        <button id="openReportBtn" class="btn primary">Report</button>
+      </div>
+    </header>
+
+    <!-- 🔊 Alarm Sound -->
+    <audio id="alarmSound" src="alarm.mp3" preload="auto"></audio>
+
+    <nav class="top-nav">
+      <a href="#report" class="nav-link">Report Disaster</a>
+      <a href="#info" class="nav-link">Rescue Info</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+
+    <main class="container">
+      <!-- REPORT FORM -->
+      <section id="report" class="card">
+        <h2>🚨 Report a Disaster</h2>
+        <form id="disasterForm" class="form">
+          <label>
+            <span>Your name</span>
+            <input id="name" type="text" placeholder="Your name" required />
+          </label>
+
+          <label>
+            <span>Location</span>
+            <input id="location" type="text" placeholder="City, area, or GPS coordinates" required />
+          </label>
+
+          <label>
+            <span>Disaster type</span>
+            <select id="type" required>
+              <option value="">Select type</option>
+              <option>Flood</option>
+              <option>Earthquake</option>
+              <option>Fire</option>
+              <option>Cyclone</option>
+              <option>Landslide</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Details</span>
+            <textarea id="details" rows="4" placeholder="Describe the situation..." required></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Send Report</button>
+            <button type="button" id="clearFormBtn" class="btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RESCUE INFO TAB -->
+      <section id="info" class="card">
+        <h2>📝 Rescue Info (All Reports)</h2>
+        <div id="reportsList" class="reports-list">
+          <p>No reports yet.</p>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="card">
+        <h2>ℹ️ About</h2>
+        <p class="about-text">
+          The <b>ResQnet</b> is a platform that connects victims, volunteers, 
+          and authorities during natural disasters. It allows people to send SOS requests with their location, 
+          helps rescue teams respond faster through real-time tracking, and improves coordination to save more lives.
+        </p>
+        <p class="prototype-note">
+          ⚡ Prototype: Reports appear in the <b>Rescue Info</b> tab.  
+          Rescue team gets an <b>alarm alert</b> when new reports arrive.
+        </p>
+        <button id="shareBtn" class="btn primary">📲 Share this App</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>⚠️ Prototype only — Connect a backend API for real rescue data transfer.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
